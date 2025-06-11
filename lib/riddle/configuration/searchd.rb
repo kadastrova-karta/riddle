@@ -22,7 +22,7 @@ module Riddle
           :predicted_time_costs, :snippets_file_prefix, :shutdown_timeout,
           :ondisk_attrs_default, :query_log_min_msec, :agent_connect_timeout,
           :agent_query_timeout, :agent_retry_count, :agenty_retry_delay,
-          :client_key
+          :client_key, :threads, :sphinxql_timeout
         ]
       end
 
