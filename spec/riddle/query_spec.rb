@@ -11,10 +11,14 @@ describe Riddle::Query, :live => true do
     end
 
     it "should handle search requests" do
-      connection.query(Riddle::Query.tables).to_a.should match_array([
-        {'Index' => 'people', 'Type' => 'local'},
-        {'Index' => 'article_core', 'Type' => 'local'},
-        {'Index' => 'article_delta', 'Type' => 'local'}
+      tables = connection.query(Riddle::Query.tables).to_a.map do |row|
+        [row.fetch('Table') { row.fetch('Index') }, row.fetch('Type')]
+      end
+
+      tables.should match_array([
+        ['people', 'local'],
+        ['article_core', 'local'],
+        ['article_delta', 'local']
       ])
     end
   end
